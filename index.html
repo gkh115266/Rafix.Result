@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+‎<html lang="en">
+‎<head>
+‎<meta charset="UTF-8">
+‎<meta name="viewport" content="width=device-width, initial-scale=1.0">
+‎
+‎<title>GOKULKHALI SECONDARY SCHOOL - Result</title>
+‎
+‎<style>
+‎* {
+‎    box-sizing: border-box;
+‎    margin: 0;
+‎    padding: 0;
+‎}
+‎
+‎body {
+‎    font-family: Arial, sans-serif;
+‎    background: #f1f5f9;
+‎    min-height: 100vh;
+‎    display: flex;
+‎    justify-content: center;
+‎    align-items: center;
+‎    padding: 20px;
+‎}
+‎
+‎.container {
+‎    width: 100%;
+‎    max-width: 420px;
+‎    background: white;
+‎    padding: 30px 25px;
+‎    border-radius: 15px;
+‎    box-shadow: 0 5px 25px rgba(0,0,0,0.10);
+‎}
+‎
+‎.header {
+‎    text-align: center;
+‎    margin-bottom: 30px;
+‎}
+‎
+‎.header h2 {
+‎    color: #174477;
+‎    font-size: 23px;
+‎    margin-bottom: 8px;
+‎}
+‎
+‎.header p {
+‎    color: #777;
+‎    font-size: 14px;
+‎}
+‎
+‎label {
+‎    display: block;
+‎    font-weight: bold;
+‎    color: #333;
+‎    margin: 18px 0 9px;
+‎}
+‎
+‎select, input {
+‎    width: 100%;
+‎    padding: 14px;
+‎    border: 1px solid #d1d5db;
+‎    border-radius: 8px;
+‎    font-size: 16px;
+‎    outline: none;
+‎    background: white;
+‎}
+‎
+‎select:focus, input:focus {
+‎    border-color: #1765c1;
+‎}
+‎
+‎button {
+‎    width: 100%;
+‎    padding: 15px;
+‎    margin-top: 25px;
+‎    border: none;
+‎    border-radius: 8px;
+‎    background: #1765c1;
+‎    color: white;
+‎    font-size: 16px;
+‎    font-weight: bold;
+‎    cursor: pointer;
+‎}
+‎
+‎button:hover {
+‎    background: #104b91;
+‎}
+‎
+‎.footer {
+‎    text-align: center;
+‎    margin-top: 25px;
+‎    color: #999;
+‎    font-size: 12px;
+‎}
+‎</style>
+‎</head>
+‎
+‎<body>
+‎
+‎<div class="container">
+‎
+‎    <div class="header">
+‎        <h2>GOKULKHALI SECONDARY SCHOOL</h2>
+‎        <p>Student Result Portal</p>
+‎    </div>
+‎
+‎    <form id="resultForm">
+‎
+‎        <label for="class">Select Class</label>
+‎
+‎        <select id="class" required>
+‎            <option value="">-- Select Class --</option>
+‎            <option value="262">Class Six</option>
+‎            <option value="264">Class Seven</option>
+‎            <option value="266">Class Eight</option>
+‎            <option value="267">Class Nine</option>
+‎        </select>
+‎
+‎        <label for="studentId">Student ID</label>
+‎
+‎        <input
+‎            type="text"
+‎            id="studentId"
+‎            placeholder="Enter Your Student ID"
+‎            required
+‎        >
+‎
+‎        <button type="submit">VIEW RESULT</button>
+‎
+‎    </form>
+‎
+‎    <div class="footer">
+‎        © Gokulkhali Secondary School
+‎    </div>
+‎
+‎</div>
+‎
+‎<script>
+‎
+‎document.getElementById("resultForm").addEventListener("submit", function(event) {
+‎
+‎    event.preventDefault();
+‎
+‎    const sectionId = document.getElementById("class").value;
+‎    const studentId = document.getElementById("studentId").value.trim();
+‎
+‎    if (!sectionId) {
+‎        alert("Please select your class!");
+‎        return;
+‎    }
+‎
+‎    if (!studentId) {
+‎        alert("Please enter your Student ID!");
+‎        return;
+‎    }
+‎
+‎    const resultLink =
+‎        "https://gkh115266.edu.bd/exam/reportcards" +
+‎        "?i_id=31" +
+‎        "&year_id=66" +
+‎        "&section_id=" + sectionId +
+‎        "&exam_id=44" +
+‎        "&student_id=" + encodeURIComponent(studentId);
+‎
+‎    window.location.href = resultLink;
+‎
+‎});
+‎
+‎</script>
+‎
+‎</body>
+‎</html>
