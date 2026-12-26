@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020817">
+  <title>Gokulkhali Secondary School | Result Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="portal" aria-labelledby="school-title">
+      <header class="school-header">
+        <div class="school-mark" aria-hidden="true">GSS</div>
+        <div>
+          <p class="eyebrow">STUDENT INFORMATION SYSTEM</p>
+          <h1 id="school-title">GOKULKHALI<br class="mobile-break"> SECONDARY SCHOOL</h1>
+          <p class="portal-name"><span></span> Student Result Portal <span></span></p>
+        </div>
+      </header>
+
+      <form class="result-card" id="resultForm" novalidate>
+        <div class="field">
+          <label for="class">Select Class</label>
+          <select id="class" name="class" required>
+            <option value="">-- Select Class --</option>
+            <option value="262">Class Six</option>
+            <option value="264">Class Seven</option>
+            <option value="266">Class Eight</option>
+            <option value="267">Class Nine</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="studentId">Student ID</label>
+          <input id="studentId" name="studentId" type="text"
+                 inputmode="numeric" autocomplete="off"
+                 placeholder="Enter Your Student ID" required>
+        </div>
+
+        <button type="submit">
+          <span class="button-icon" aria-hidden="true">⌕</span>
+          VIEW RESULT
+        </button>
+        <p id="message" class="message" role="alert" aria-live="polite"></p>
+      </form>
+
+      <footer class="footer">
+        <p>© Gokulkhali Secondary School</p>
+        <strong>LEARN <i>•</i> GROW <i>•</i> EXCEL</strong>
+      </footer>
+    </section>
+    <p class="mobile-note">Education • Technology • A Bright Future</p>
+  </main>
+
+  <script>
+    document.getElementById("resultForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const sectionId = document.getElementById("class").value;
+      const studentId = document.getElementById("studentId").value.trim();
+      const message = document.getElementById("message");
+
+      if (!sectionId) {
+        message.textContent = "Please select your class.";
+        document.getElementById("class").focus();
+        return;
+      }
+
+      if (!studentId) {
+        message.textContent = "Please enter your Student ID.";
+        document.getElementById("studentId").focus();
+        return;
+      }
+
+      const resultUrl = new URL("https://gkh115266.edu.bd/exam/reportcards");
+      resultUrl.searchParams.set("i_id", "31");
+      resultUrl.searchParams.set("year_id", "66");
+      resultUrl.searchParams.set("section_id", sectionId);
+      resultUrl.searchParams.set("exam_id", "44");
+      resultUrl.searchParams.set("student_id", studentId);
+
+      window.location.assign(resultUrl.toString());
+    });
+  </script>
+</body>
+</html>
