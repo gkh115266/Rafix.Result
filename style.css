@@ -1,0 +1,319 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --cyan: #00cfff;
+  --blue: #087cff;
+  --green: #24ff69;
+  --panel: rgba(2, 11, 27, 0.88);
+}
+
+html {
+  min-height: 100%;
+  background: #020817;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: #f4f9ff;
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    linear-gradient(90deg, rgba(0, 5, 17, .48), rgba(0, 5, 17, .28)),
+    url("assets/cyber-background.png") center center / cover fixed no-repeat,
+    #020817;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 36px 20px;
+}
+
+.portal {
+  width: min(100%, 720px);
+  padding: 28px;
+  border: 1px solid rgba(0, 196, 255, .58);
+  border-radius: 22px;
+  background: rgba(1, 9, 24, .83);
+  box-shadow: 0 0 24px rgba(0, 157, 255, .25),
+              inset 0 0 24px rgba(0, 157, 255, .07);
+  backdrop-filter: blur(12px);
+}
+
+.school-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.school-mark {
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: radial-gradient(circle, #075a67, #031329 70%);
+  box-shadow: 0 0 18px rgba(0, 207, 255, .55);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(22px, 4vw, 34px);
+  line-height: 1.12;
+  letter-spacing: 1px;
+  text-shadow: 0 0 14px rgba(0, 174, 255, .45);
+}
+
+.portal-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 0;
+  color: #dff8ff;
+  font-size: clamp(14px, 2.4vw, 19px);
+  font-weight: 700;
+}
+
+.portal-name span {
+  width: 32px;
+  height: 2px;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+.result-card {
+  padding: 25px;
+  border: 1px solid rgba(0, 196, 255, .8);
+  border-radius: 17px;
+  background: var(--panel);
+  box-shadow: 0 0 20px rgba(0, 149, 255, .19),
+              inset 0 0 18px rgba(0, 149, 255, .06);
+}
+
+.field + .field {
+  margin-top: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 9px;
+  color: #f4fbff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+select,
+input {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 15px;
+  border: 1.5px solid #078dff;
+  border-radius: 10px;
+  outline: none;
+  color: #f7fbff;
+  background: rgba(1, 13, 32, .96);
+  font: inherit;
+  font-size: 16px;
+}
+
+select:focus,
+input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(0, 207, 255, .14),
+              0 0 14px rgba(0, 207, 255, .2);
+}
+
+input::placeholder {
+  color: #a8b8ca;
+}
+
+button {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 24px;
+  border: 1px solid rgba(65, 229, 255, .9);
+  border-radius: 10px;
+  color: white;
+  background: linear-gradient(100deg, #087cff, #00b9d9);
+  box-shadow: 0 0 17px rgba(0, 156, 255, .35);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: .7px;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 0 23px rgba(0, 207, 255, .5);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.button-icon {
+  margin-right: 8px;
+  font-size: 25px;
+  vertical-align: -2px;
+}
+
+.message {
+  min-height: 18px;
+  margin: 10px 0 0;
+  color: #ff8b8b;
+  font-size: 13px;
+  text-align: center;
+}
+
+.footer {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.footer strong {
+  color: var(--cyan);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.footer i {
+  padding: 0 5px;
+  color: var(--green);
+  font-style: normal;
+}
+
+.mobile-note,
+.mobile-break {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  body {
+    background:
+      linear-gradient(rgba(0, 5, 17, .72), rgba(0, 5, 17, .82)),
+      url("assets/cyber-background.png") center center / cover fixed no-repeat,
+      #020817;
+  }
+
+  .page {
+    padding: 18px 12px;
+  }
+
+  .portal {
+    width: 100%;
+    padding: 19px 15px;
+    border-radius: 16px;
+  }
+
+  .school-header {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .school-mark {
+    width: 62px;
+    height: 62px;
+    flex-basis: 62px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+  }
+
+  h1 {
+    font-size: clamp(20px, 6vw, 27px);
+  }
+
+  .mobile-break {
+    display: none;
+  }
+
+  .portal-name {
+    justify-content: center;
+    font-size: 15px;
+  }
+
+  .portal-name span {
+    width: 20px;
+  }
+
+  .result-card {
+    padding: 19px 15px;
+  }
+
+  label {
+    font-size: 15px;
+  }
+
+  select,
+  input {
+    min-height: 50px;
+    font-size: 16px;
+  }
+
+  button {
+    min-height: 53px;
+    font-size: 16px;
+  }
+
+  .footer p {
+    font-size: 13px;
+  }
+
+  .footer strong {
+    font-size: 11px;
+    letter-spacing: 1.4px;
+  }
+
+  .mobile-note {
+    display: block;
+    margin: 14px 0 0;
+    color: #70eaff;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .portal {
+    padding: 15px 11px;
+  }
+
+  .result-card {
+    padding: 16px 12px;
+  }
+
+  .portal-name {
+    gap: 7px;
+    font-size: 13px;
+  }
+}
